@@ -69,7 +69,7 @@ import {
 } from 'recharts'
 import './App.css'
 
-type TabKey = 'overview' | 'video' | 'network' | 'copilot'
+type TabKey = 'overview' | 'video' | 'network' | 'rag'
 type ConnectionStatus = 'checking' | 'connected' | 'disconnected'
 type ToastState = { kind: 'success' | 'error' | 'info'; message: string } | null
 
@@ -97,7 +97,7 @@ const NAV_ITEMS: { id: TabKey; label: string; icon: typeof LayoutDashboard }[] =
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'video', label: 'Video monitoring', icon: Video },
   { id: 'network', label: 'Network routing', icon: Network },
-  { id: 'copilot', label: 'Security copilot', icon: Sparkles },
+  { id: 'rag', label: 'RAG assistant', icon: Sparkles },
 ]
 
 const EMPTY_ALERTS: AlertEvent[] = []
@@ -214,7 +214,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (activeTab !== 'copilot' || connection !== 'connected' || ragStatus) return
+    if (activeTab !== 'rag' || connection !== 'connected' || ragStatus) return
     let active = true
     fetchRagStatus(apiBaseUrl)
       .then((status) => {
@@ -580,7 +580,7 @@ function App() {
                     ? 'Video Anomaly Monitoring & Response'
                     : activeTab === 'network'
                       ? 'Adaptive Network Resilience & Routing'
-                      : 'Security Copilot & Response Guidance'}</span>
+                      : 'RAG Assistant & Response Guidance'}</span>
               </h1>
               <p>
                 {activeTab === 'overview'
@@ -613,7 +613,7 @@ function App() {
                     ? 'Video Anomaly Feed'
                     : id === 'network'
                       ? 'Adaptive Network Routing'
-                      : 'Security Copilot'}</span>
+                      : 'RAG Assistant'}</span>
               </button>
             ))}
           </nav>
@@ -658,8 +658,8 @@ function App() {
             />
           )}
 
-          {activeTab === 'copilot' && (
-            <Copilot
+          {activeTab === 'rag' && (
+            <RagAssistant
               apiBaseUrl={apiBaseUrl}
               apiConnected={connection === 'connected'}
               alerts={alerts}
@@ -1237,7 +1237,7 @@ function TelemetryLine({
   )
 }
 
-function Copilot({
+function RagAssistant({
   apiBaseUrl,
   apiConnected,
   alerts,
@@ -1284,8 +1284,8 @@ function Copilot({
       </div>
       {ragError && <div className="inline-error"><AlertTriangle size={15} />{ragError}</div>}
 
-      <div className="copilot-grid">
-        <div className="copilot-left">
+      <div className="rag-grid">
+        <div className="rag-left">
           <Panel title="Incident response guidance" subtitle="Recommendations are based on the latest received alert">
             {latestAlert ? (
               <>
@@ -1320,11 +1320,11 @@ function Copilot({
           <div className="rag-disclaimer"><CircleHelp size={15} /> Guidance is retrieved from the configured security procedures. Review actions before applying them.</div>
         </div>
 
-        <Panel title="Security copilot" subtitle="Ask a question about the procedures or the latest alert" className="chat-panel">
+        <Panel title="RAG assistant" subtitle="Ask a question about the procedures or the latest alert" className="chat-panel">
           <div className="chat-messages">
             {!chatTurns.length && (
               <div className="chat-welcome">
-                <div className="copilot-orb"><Sparkles size={20} /></div>
+                <div className="rag-orb"><Sparkles size={20} /></div>
                 <strong>How can I help with security guidance?</strong>
                 <span>Questions are answered using your indexed security procedures.</span>
                 <div className="suggestion-list">
@@ -1342,7 +1342,7 @@ function Copilot({
               <div className={`chat-turn ${turn.role}`} key={`${turn.role}-${index}`}>
                 <div className="chat-avatar">{turn.role === 'assistant' ? <Sparkles size={15} /> : 'OP'}</div>
                 <div className="chat-bubble">
-                  <span className="chat-role">{turn.role === 'assistant' ? 'Security copilot' : 'You'}</span>
+                  <span className="chat-role">{turn.role === 'assistant' ? 'RAG assistant' : 'You'}</span>
                   <p>{turn.text}</p>
                   {turn.response?.retrieved_sources?.length ? (
                     <div className="chat-sources">Sources: {turn.response.retrieved_sources.join(', ')}</div>
@@ -1358,7 +1358,7 @@ function Copilot({
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Ask about an alert or security procedure…"
-              aria-label="Ask the security copilot"
+              aria-label="Ask the RAG assistant"
             />
             <button type="submit" disabled={!query.trim() || queryLoading || !apiConnected} aria-label="Send question">
               <Send size={17} />

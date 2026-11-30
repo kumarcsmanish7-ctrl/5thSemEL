@@ -1543,13 +1543,13 @@
   letter-spacing: 0.1em;
 }
 
-.copilot-grid {
+.rag-grid {
   display: grid;
   grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr);
   gap: 14px;
 }
 
-.copilot-left {
+.rag-left {
   display: grid;
   align-content: start;
   gap: 10px;
@@ -1712,7 +1712,7 @@
   text-align: center;
 }
 
-.copilot-orb {
+.rag-orb {
   width: 48px;
   height: 48px;
   display: grid;
@@ -1926,7 +1926,7 @@
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview-grid,
   .network-grid,
-  .copilot-grid { grid-template-columns: minmax(0, 1fr); }
+  .rag-grid { grid-template-columns: minmax(0, 1fr); }
   .chart-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .triage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .triage-grid > :last-child { grid-column: 1 / -1; }
@@ -1987,7 +1987,7 @@
   .route-node { min-width: 59px; padding: 8px 5px; }
   .route-connector { width: 17px; }
   .video-event-footer { flex-direction: column; gap: 8px; }
-  .copilot-grid { gap: 10px; }
+  .rag-grid { gap: 10px; }
   .chat-panel { min-height: 420px; }
 }
 
@@ -2628,7 +2628,7 @@
 .empty-icon,
 .metric-icon,
 .metric-symbol,
-.copilot-orb {
+.rag-orb {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 8px 18px rgba(0, 0, 0, 0.06);
@@ -2900,7 +2900,7 @@
 
 .overview-grid,
 .network-grid,
-.copilot-grid,
+.rag-grid,
 .triage-grid,
 .video-input-grid {
   gap: 16px;
@@ -2961,7 +2961,7 @@
 }
 
 .empty-icon,
-.copilot-orb,
+.rag-orb,
 .metric-symbol,
 .rag-summary-icon {
   box-shadow:
